@@ -1,0 +1,12 @@
+.panel-heading {
+	background-color: #d8d6d4 !important;
+}
+label.error {
+	font-family: Century Gothic, sans-serif;
+	float: none; 
+	color: red;
+	padding-left: .3em; 
+	vertical-align: top; 
+	font-size:12px;
+	font-weight:normal;
+}

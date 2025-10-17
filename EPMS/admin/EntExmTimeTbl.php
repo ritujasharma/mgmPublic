@@ -1,0 +1,83 @@
+<?php
+$ShowHeader='1';
+$ShowFooter='1';
+require_once("../shared/shared_files.php");
+require_once("../shared/pagination.class.php");
+
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="../css/styles.css">
+<script src="../js/choosen.js"></script>
+<style>
+.mytable>tbody>tr>td, .mytable>tbody>tr>th, .mytable>thead>tr>td, .mytable>thead>tr>th {
+    padding: 2px;
+	font-size:12px!important;
+}
+.wrap table {
+	width: 840px;
+}
+table tr td {
+    border: 1px solid #eee;
+	font-size:12px!important;
+}
+table.head tr td {
+    background: #eee;
+}
+.inner_table {
+    height: 350px;
+    overflow-y: auto;
+}
+.body_overlay {background-color: rgba(0, 0, 0, 0.6);z-index: 999;position: fixed;left: 0;top: 0;width: 100%;height: 100%;width: 100%;height: 100%;display: none;}
+	.body_overlay div {position:absolute;left:50%;top:50%;margin-top:-32px;margin-left:-32px;}
+	
+/* label { font-size:12px; } */
+</style>
+<script type="text/javascript">
+function print()
+{
+	document.getElementById("ExamTimeTable").target = "_blank";
+	document.ExamTimeTable.action="AssignCenterCExPdf.php";
+	document.ExamTimeTable.submit();
+}
+</script>
+</head>
+<body>
+<div class="body_overlay"><div><img src="../images/loading11.gif" width="80px" height="80px"/></div></div>
+<form name="ExamTimeTable" id="ExamTimeTable" method="POST" autocomplete="off">
+	
+<div class="container-fluid">
+	<div class="panel panel-default">
+		<div class="panel-heading" style="padding-top:3px;padding-bottom:3px;"><strong>Pre Admission Exam Time Table</strong></div>
+		<div class="panel-body" style="background-color:#EEEEEE;">
+			
+			<div class="row">
+				<div class="col-md-2 form-group">
+					<? select_session("1","0","","form-control input-sm",$disabled,"",'ajax_combo3("EntExmTimeTblSave.php","#ExamTimeTable","#Res","",".body_overlay","Session")','1'); ?>
+				</div>
+				<div class="form-group col-md-2" id="TdAdmMode">
+					<? SelectCodes(" and CdId IN ('2','3')","1","form-control input-sm","AdmModeType",'return ajax_combo3("EntExmTimeTblSave.php","#ExamTimeTable","#Res","",".body_overlay","FlushTextBoxes1");',$compl,"Admission Mode<font color='red'>*</font>","ADM_TYPE"); ?>
+				</div>
+				
+				<div class="col-md-1">
+					<input class="btn btn-success btn-sm" type="button" name="btn_save" value="Save" style="margin-top:22px; width:100%;" onclick='return ajax_combo3("EntExmTimeTblSave.php","#ExamTimeTable","#Res","",".body_overlay","SaveTimeTbl")'>
+				</div>
+				<div class="col-md-1">
+					<a href="univ_home.php"><input class="btn btn-danger btn-sm" type="button" name="btn_back" value="Back" style="margin-top:22px; width:100%;"/></a>
+				</div>
+				<div class="col-md-1">
+					<a href="#"><input class="btn btn-primary btn-sm" type="button" name="print" id="print" value="Print" style="margin-top:22px; width:100%;" onclick="return print()" /></a>
+				
+				</div>
+			</div>	
+		</div>
+	</div>
+</div>
+<div id="ShowList"></div>
+<div id="Res"></div>
+
+</div>
+</form>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<?
+session_start();
+$login_id=$_SESSION['login_id'];
+$SpclId=$_REQUEST['del_id'];
+date_default_timezone_set('Asia/Kolkata');
+$TimeStamp=date('Y-m-d h:i:sa');
+require_once("../shared/shared_files.php");
+extract($_POST);
+
+?>
+<script>$("#Entpdf").prop("disabled", true);</script>
+<?
+if($_GET['spcl_value']=='Session')
+{
+    ?><script>$(".abc").hide();</script><?
+    $ArrBlank=["ExmId", "sel_center", "sel_faculty", "sel_course", "sel_branch", "EmId"];
+    foreach($ArrBlank as $Element)
+    {
+        ?><script>$("#<?echo $Element;?>").val("");</script><?
+    }
+
+    select_exm_def("1","1",$size,"form-control input-sm",$disabled,$condition,'ajax_combo3("MssReportSave.php","#MssRpt","#DivCenter","",".body_overlay","Examination")',"","1");
+}
+elseif($_GET['spcl_value']=='Examination')
+{
+    ?><script>$(".abc").hide();</script><?
+    $ArrBlank=["ExmId", "sel_center", "sel_faculty", "sel_course", "sel_branch", "EmId"];
+    foreach($ArrBlank as $Element)
+    {
+        ?><script>$("#<?echo $Element;?>").val("");</script><?
+    }
+
+    select_center("1","1","","form-control input-sm",""," where CgId IN(select CgId from ". TABLE_ASSIGN_COLLEGE ." where ExmId='$ExmId')",'ajax_combo3("MssReportSave.php","#MssRpt","#DivFaculty","",".body_overlay","Center")',"1");
+}
+elseif($_GET['spcl_value']=='Faculty')
+{
+    ?><script>$(".abc").hide();</script><?
+    $ArrBlank=["sel_course", "sel_branch", "EmId"];
+    foreach($ArrBlank as $Element)
+    {
+        ?><script>$("#<?echo $Element;?>").val("");</script><?
+    }
+
+    select_course("","1","0","","form-control input-sm",$disabled,'ajax_combo3("MssReportSave.php","#MssRpt","#DivBranch","",".body_overlay","Course")',"","","","1");
+}
+elseif($_GET['spcl_value']=='Course')
+{
+    ?><script>$(".abc").hide();</script><?
+    $ArrBlank=["sel_branch", "EmId"];
+    foreach($ArrBlank as $Element)
+    {
+        ?><script>$("#<?echo $Element;?>").val("");</script><?
+    }
+
+    select_branch("1","","0","form-control input-sm",$disabled,"",'ajax_combo3("MssReportSave.php","#MssRpt","#DivExam","",".body_overlay","Branch")',"","1");
+}
+elseif($_GET['spcl_value']=='Branch')
+{
+    ?><script>$(".abc").hide();</script><?
+    $ArrBlank=["EmId"];
+    foreach($ArrBlank as $Element)
+    {
+        ?><script>$("#<?echo $Element;?>").val("");</script><?
+    }
+
+    select_exam("1","","","form-control input-sm","","",'ajax_combo3("MssReportSave.php","#MssRpt","#ShowList","",".body_overlay","ShowList")',"","","","1");
+}
+elseif($_GET['spcl_value']=='ShowList')
+{
+	if ($EmId!='') 
+	{
+		?>
+        <script>$(".abc").show();</script>
+        <script>$("#Entpdf").prop("disabled", false);</script>
+        <?
+		require_once("MssReportTbl.php");
+	}
+}
+
+?>

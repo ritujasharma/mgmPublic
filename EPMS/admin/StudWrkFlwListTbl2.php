@@ -1,0 +1,71 @@
+<?
+if($_SESSION['CgId']!="")
+{
+    $CgId=$_SESSION['CgId'];
+}
+else
+{
+	$CgId=$sel_college;
+}
+
+if(PARAM_CONFIG_MODE=='MUHS' or PARAM_CONFIG_MODE=='SSUHS')
+{
+    $NameColumns="FullName";
+}
+elseif(PARAM_CONFIG_MODE=='MGM')
+{
+    $NameColumns="Name";
+}
+else
+{
+    $NameColumns="concat(Name,' ',Father,' ',CfLastName)";
+}
+if(SEATNO_CAPTION=='SEATNO_CAPTION' or SEATNO_CAPTION=='')
+{
+    define('SEATNO_CAPTION','Seat No');
+}
+$sql="select a.EfRgId, a.EfRollNo, $NameColumns as Name, b.Mother, b.Father, b.CfIsProv, b.Mobile, b.EMail, b.Sex, b.BirthDate from ExamForms as a inner join icrregnforms as b on a.EfRgId=b.RgNo and  a.EfFormNo=b.FormNo where a.EfEmId='$EmId' and a.EfCgId='$CgId' and a.ExmId='$ExmId' and EfResult='P'";
+$Result=fexecute($sql);
+?>
+<table id="myTable" class="table table-hover abc">
+    <thead>
+        <tr>
+            <th style="text-align:center">No.</th>
+            <th style="text-align:left">PR No.</th>
+            <th style="text-align:left"><? echo SEATNO_CAPTION;?></th>
+            <th>Candidate Name</th>
+            <th>Father Name</th>
+            <th>Mother Name</th>
+            <th>Date of Birth</th>
+            <th>Mobile No.</th>
+            <th>Email Id</th>
+            <th style="text-align:center">Gender</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?
+        while($Data=farray_fetch($Result))
+        {
+            extract($Data);
+            $PROV_PRN_IDENTIFIER='';
+            if(SHOW_PROV_PRN_IDENTIFIER=='True' and $CfIsProv=='Y')
+            {
+                $PROV_PRN_IDENTIFIER=PROV_PRN_IDENTIFIER;
+            }
+        ?>
+        <tr>
+            <td style="text-align:center"><?echo ++$Count;?></td>
+            <td style="text-align:left"><? echo $PROV_PRN_IDENTIFIER.$EfRgId; ?></td>
+            <td style="text-align:left"><? echo $EfRollNo; ?></td>
+            <td><? echo $Name; ?></td>
+            <td><? echo $Father; ?></td>
+            <td><? echo $Mother; ?></td>
+            <td><? echo date("d/m/Y", strtotime($BirthDate)); ?></td>
+            <td><? echo $Mobile; ?></td>
+            <td><? echo $EMail; ?></td>
+            <td style="text-align:center"><? echo $Sex; ?></td>
+        </tr>
+        <? } ?>
+    </tbody>
+</table>
+

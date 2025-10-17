@@ -1,0 +1,4 @@
+<?
+die();
+include("MarksDashBoardCommon.php");
+?>

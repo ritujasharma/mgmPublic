@@ -1,0 +1,137 @@
+<html>
+<head>
+    <title></title>
+    <script type="text/javascript" src="sha.js"></script>
+</head>
+<body>
+
+    <script>
+
+        function submitForm() {
+            document.forms["myForm"].submit();
+        }
+        
+        function getHMACResult() {
+
+
+
+            var hashInput = "";
+
+            hashInput =           
+            document.forms["myForm"].addlParam1.value +
+            document.forms["myForm"].addlParam2.value +
+            document.forms["myForm"].aggregatorID.value +
+			document.forms["myForm"].amount.value +            
+            document.forms["myForm"].merchantID.value +
+            document.forms["myForm"].merchantTxnNo.value + 
+            document.forms["myForm"].paymentID.value+
+            document.forms["myForm"].paymentDateTime.value+
+			document.forms["myForm"].paymentMode.value+ 
+			document.forms["myForm"].paymentSubInstType.value+			
+			document.forms["myForm"].respDescription.value   +         
+			document.forms["myForm"].responseCode.value +
+			document.forms["myForm"].txnID.value
+			
+            //alert(hashInput);
+              var shaObj = new jsSHA("SHA-256", 'TEXT');
+            shaObj.setHMACKey("c84b2f015d854e7c9ad523986ef86c79", "TEXT");
+            document.getElementById("hashtext").innerHTML = hashInput;
+            shaObj.update(hashInput);
+
+            var result = shaObj.getHMAC("HEX");
+            //alert(result);
+            document.forms.myForm.secureHash.value = result;
+			//5123456789012346  12  2035  100
+        }
+    </script>
+
+    <div>
+
+        <b><i>(* indicates mandatory field)</i>Sale Request</b>
+
+
+          <form id='myForm' name='myForm' action='https://qa.phicommerce.com/pg/api/sale?v=2' method='post' enctype="application/x-www-form-urlencoded">
+            <table width="100%">
+                <tr>
+                    <td width="50px"> </td>
+                    <td>
+                        <table>
+						<tr>
+                                <td> txnID *: </td>
+                                <td> <input type="text" name="txnID" value="T001268666680" /></td>
+                            </tr>
+						<tr>
+                                <td> paymentID *: </td>
+                                <td> <input type="text" name="paymentID" value="18069713513" /></td>
+                            </tr>
+						<tr>
+                                <td> paymentSubInstType *: </td>
+                                <td> <input type="text" name="paymentSubInstType" value="Phicom Test bank" /></td>
+                            </tr>
+						<tr>
+                                <td> responseCode *: </td>
+                                <td> <input type="text" name="responseCode" value="0000" /></td>
+                            </tr>
+						<tr>
+                                <td> paymentMode *: </td>
+                                <td> <input type="text" name="paymentMode" value="NB" /></td>
+                            </tr>
+						<tr>
+                                <td> respDescription *: </td>
+                                <td> <input type="text" name="respDescription" value="Transaction successful" /></td>
+                            </tr>
+						<tr>
+                                <td> amount *: </td>
+                                <td> <input type="text" name="amount" value="1000.00" /></td>
+                            </tr>
+                            <tr>
+                                <td> merchantID *: </td>
+                                <td> <input type="text" name="merchantID" value="T_00117" /></td>
+                            </tr>
+                           <tr>
+                                <td> aggregatorID *: </td>
+                                <td> <input type="text" name="aggregatorID" value="AM_00001" /></td>
+                            </tr>                                                                                
+                            <tr>
+                                <td> merchantTxnID *: </td>
+                                <td> <input type="text" name="merchantTxnNo" value="1302000047" /></td>
+                            </tr>                           
+                            <tr>
+                           <td> paymentDateTime *: </td>
+                                <td> <input type="text" name="paymentDateTime" value="20190401173857" /></td>
+                            </tr>                                                      
+							<tr>
+                                <td> addlParam1: </td>
+                                <td> <input type="text" name="addlParam1" value="Hello" /></td>
+                            </tr>
+							<tr>
+                                <td> addlParam2: </td>
+                                <td> <input type="text" name="addlParam2" value="HI" /></td>
+                            </tr>
+                            <tr>
+                                <td> secureHash *: </td>
+                                <td> <input type="text" name="secureHash" value="" /></td>
+                            </tr>
+                            <tr>
+                                <td>hashtext : </td>
+                                <td><p id="hashtext"></p></td>
+                            </tr>
+							 <tr>
+                                <td> Generate Hash : </td>
+                                <td> <input type=button value="click" onclick="getHMACResult()" /></td>
+                            </tr>
+                            <tr>
+                                <td> Submit : </td>
+                                <td> <input type="button" name="submitbut" value="submit" onClick="submitForm()"/></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </form>
+        <span>
+
+            <span>
+    </div>
+</body>
+</html>

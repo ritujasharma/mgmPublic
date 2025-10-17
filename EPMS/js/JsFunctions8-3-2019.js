@@ -1,0 +1,699 @@
+function Check_FormType(LevelId,clg_type,faculty)
+{alert();
+	if(LevelId=='3')///// for PG COURSE
+	{
+		var html_elementsDS = ['#Divengl_mk','#Divurdu_mk','#Divphy_mark','#Divchem_mark','#Divbio_mark','#Divmark_pcb','#DivBoard','#LNameCompulsory','#FNameCompulsory','#MNameCompulsory','#MotherNameCompulsory','#AddrCompulsory','#AadhaarCompalsory','#DivInServiceQuotoY'];
+		var html_elementsEN = ['#Divpassing_month','#DivBondedDate','#DivBondedStud','#DivInternDate','#DivAquiredColg','#DivDegFromMuhs','#DivInServiceQuoto','#DivCouncildate','#DivCouncilRgNo','#DivCourseJoining','#DivBirthPlace',"#TblQuali"];
+		if(clg_type=='1'){ html_elementsDS.push("InternDateCompulsory");}
+		if(faculty=='1'){ html_elementsDS.push("CouncildateCompulsory");}  
+	
+	}
+	if(LevelId=='2')///// for UG COURSE
+	{
+		var html_elementsEN = ['#Divengl_mk','#Divurdu_mk','#Divphy_mark','#Divchem_mark','#Divbio_mark','#Divmark_pcb1','#DivBoard'];
+		var html_elementsDS = ['#Divpassing_month','#DivBondedDate','#DivBondedStud','#DivInternDate','#DivAquiredColg','#DivDegFromMuhs','#DivInServiceQuoto','#DivCouncildate','#DivCouncilRgNo','#DivCourseJoining','#DivBirthPlace',"#TblQuali",'#DivInServiceQuotoY'];
+	}
+	if(LevelId=='8')///// for Fellowship COURSE
+	{
+		var html_elementsDS =['#Divengl_mk','#Divurdu_mk','#Divphy_mark','#Divchem_mark','#Divbio_mark','#Divmark_pcb','#DivBoard','#LNameCompulsory','#FNameCompulsory','#MNameCompulsory','#MotherNameCompulsory','#AddrCompulsory','#AadhaarCompalsory',"#DivCetTy","#Divcet_mark","#Divcet_per","#Divpassing_month","#quota_div","#reg_fees_div","#DivDegFromMuhs","#DivAquiredColg",'#DivBondedDate','#DivBondedStud','#DivInternDate',"#DivSplRes","#DivOtherRed"];
+		var html_elementsEN =['#DivInServiceQuoto','#DivCouncildate','#DivCouncilRgNo','#DivCourseJoining','#DivBirthPlace'];
+		if(clg_type=='1'){ html_elementsDS.push("InternDateCompulsory");}
+		if(faculty=='1'){ html_elementsDS.push("CouncildateCompulsory");}  
+	}
+
+	for (var i = 0, len = html_elementsDS.length; i < len; i++)
+	{
+		var html=html_elementsDS[i];$(html).hide();	
+	}
+	for (var i = 0, len = html_elementsEN.length; i < len; i++)
+	{
+		var htmlEN=html_elementsEN[i];	$(htmlEN).show();	
+	}
+
+}
+
+
+function IsDateValid(id) 
+{
+	var dateString = document.getElementById(id).value;
+	if(dateString !="")
+	{
+	    var SelectedDate = new Date(dateString);
+	    var SelectedYer=SelectedDate.getFullYear();
+	    if(SelectedYer < 1919)
+	    {
+	    	document.getElementById(id).value = "";alert("Invalid Date");
+	    }
+	}
+}
+
+
+$(document).ready(function()
+{
+	var users = <?php echo json_encode($userArray); ?>;alert(users);
+
+	$('#btn_save').attr('disabled',true);
+	$("#chk").change(function()
+	{
+		 $("#btn_save").attr("disabled", !this.checked);
+	});
+
+	/*$("#cet_type").change(function()
+	{ alert();
+		//var arrayFromPHP = <?php echo json_encode($ArrEntId); ?>;
+		var jQueryArray = <?php $ArrEntId; ?>;
+		alert(jQueryArray);
+		
+			
+		
+     });  */
+
+	$("#BondedStud").change(function(){
+		var BondedStud=document.stu_app.BondedStud.value;
+		if(BondedStud=='1')
+		{
+			$('#BondedDate').attr('disabled',false);
+		}
+		else{
+			$('#BondedDate').attr('disabled',true);$("#BondedDate").val('');
+		}
+	});
+
+	$("#InServiceQuoto").change(function(){
+		var InServiceQuoto=document.stu_app.InServiceQuoto.value;
+		if(InServiceQuoto=='1')
+		{
+			$('#InServiceTy').attr('disabled',false);
+		}
+		else{
+			$('#InServiceTy').attr('disabled',true);$("#InServiceTy").val('');
+		}
+	});
+
+	$("#DegFromMuhs").change(function(){
+		var DegFromMuhs=document.stu_app.DegFromMuhs.value;
+		if(DegFromMuhs=='1')
+		{
+			$('#AquiredColg').attr('disabled',false);
+		}
+		else{
+			$('#AquiredColg').attr('disabled',true);$("#AquiredColg").val('');
+		}
+	});
+
+	var mode=document.stu_app.mode.value;
+	var faculty=document.stu_app.faculty.value;
+	var CfApprovStat=document.stu_app.CfApprovStat.value;
+	var stage4=document.stu_app.stage4.value;
+	
+	if((CfApprovStat=='' || CfApprovStat=='N') && stage4!='yes')
+	{
+		$("#approv_prof").hide();
+	}
+	$("#txt_oth_res").attr('disabled',true);
+	$("#txt_oth_res").val('Not Mentioned');
+	$("#close_btn").hide();
+	if(mode=='view')
+	{
+		$('select').attr('disabled',true);
+		$('input[type="date"]').attr('disabled',true);
+		$('input[type="text"]').attr('disabled',true);
+		$('input[type="email"]').attr('disabled',true);
+		$('input[type="checkbox"]').attr('disabled',true);
+		$('.enable').attr('disabled',false);
+		$("input.remark").attr("disabled",false);
+		document.getElementById("passing_month").disabled = true;
+	}
+	
+	
+	/*This code is write to readyonly field when student log in*/
+	var stud=document.stu_app.stu_role.value;
+	var StudRegFormStat=document.stu_app.StudRegFormStat.value;
+	if(stud!='' && StudRegFormStat=="DISABLED")
+	{
+		$('input[type="text"]').attr('disabled',true);
+		$('input[type="date"]').attr('disabled',true);
+		$('input[type="email"]').attr('disabled',true);
+		$('input[type="checkbox"]').attr('disabled',true);
+		$('select').attr('disabled',true);
+		$("#btn_save").hide();
+	}
+	
+	var view=document.stu_app.mode.value;
+	if(view=='view')
+	{
+		$("#btn_upload").hide();
+		$("#btn_final").hide();
+		$("#btn_save").hide();
+		$("#btn_submit").hide();
+		$("#close_btn").show();
+	}
+	
+	$("#sel_voting").change(function(){
+		var sel_voting=document.stu_app.sel_voting.value;
+		if(sel_voting=='1')
+		{
+			$("#txt_voter").attr('readonly',false);
+			$("#txt_voter").val('');
+			$("#checkbox_20").prop('checked',false);
+		}
+		else
+		{
+			$("#txt_voter").val('Not Issued');
+			$("#txt_voter").attr('readonly',true);
+			$("#checkbox_20").prop('checked','checked');
+			$('#checkbox_20').attr('disabled',true);
+		}
+	});
+	
+	$("#sel_stu_cate").change(function(){
+		var sel_stu_cate=document.stu_app.sel_stu_cate.value;
+		$("#checkbox_3").prop('checked',false);
+		$("#checkbox_4").prop('checked',false);
+		$("#checkbox_15").prop('checked',false);
+		$('#checkbox_3').attr('disabled',false);
+		$('#checkbox_4').attr('disabled',false);
+		$('#checkbox_15').attr('disabled',false);
+
+		//if(sel_stu_cate=='OPEN')
+		if(sel_stu_cate=='2')
+		{
+			$('#checkbox_3').attr('disabled',true);
+			$('#checkbox_4').attr('disabled',true);
+			$('#checkbox_15').attr('disabled',true);
+		}
+		
+		//if(sel_stu_cate=='SC' || sel_stu_cate=='ST')
+		if(sel_stu_cate=='3' || sel_stu_cate=='4')
+		{
+			$('#checkbox_15').attr('disabled',true);
+		}
+		
+	});	
+		
+	$("#sel_caste_cert").change(function(){
+		var sel_caste_cert=document.stu_app.sel_caste_cert.value;
+		if(sel_caste_cert=='1')
+		{
+			$("#checkbox_3").prop('checked','checked');
+			$('#checkbox_3').attr('disabled',true);
+		}
+		else{
+			$("#checkbox_3").prop('checked',false);
+		}
+	});
+	 
+	$("#InServiceQuoto").change(function(){
+		var InServiceQuoto=document.stu_app.InServiceQuoto.value;
+		if(InServiceQuoto=='1')
+		{
+			$("#checkbox_30").prop('checked','checked');
+			$('#checkbox_30').attr('disabled',true);
+		}
+		else{
+			$("#checkbox_30").prop('checked',false);
+		}
+	});
+
+	$("#sel_caste_val").change(function(){
+		var sel_caste_val=document.stu_app.sel_caste_val.value;
+		if(sel_caste_val=='1')
+		{
+			$("#checkbox_4").prop('checked','checked');
+			$('#checkbox_4').attr('disabled',true);
+		}
+		else{
+			$("#checkbox_4").prop('checked',false);
+		}
+	});
+	
+	$("#sel_creamy").change(function(){
+		var sel_creamy=document.stu_app.sel_creamy.value;
+		if(sel_creamy=='1')
+		{
+			$("#checkbox_15").prop('checked','checked');
+			$('#checkbox_15').attr('disabled',true);
+		}
+		else{
+			$("#checkbox_15").prop('checked',false);
+		}
+	});
+	
+	/*This code is write when user selection of domicile and depending state*/
+	$("[name='sel_domi']").change(function(){
+	$("[name='sel_state']").val('');
+	$("[name='sel_state']").attr('disabled',false);
+	var domi=document.stu_app.sel_domi.value;
+		if(domi=='MS'){
+			$("[name='sel_state']").val('21');
+			$("[name='sel_state']").attr('disabled',true);
+		}
+	});
+
+	/*To show english marks text box only for Bsc.Nursing*/
+	$("[name='CoId']").change(function(){
+	$("#txt_dob").val('');
+	var course=document.stu_app.CoId.value;
+		if(course=='334'){
+			$("[name='urdu_mk']").attr('disabled',false);
+		}
+		else{
+			$("[name='urdu_mk']").attr('disabled',true);
+		}
+	});
+	
+	//$("[name='ChkOth']").change(function(){
+	$('input[name=SpclRes\\[\\]]').change(function(){
+		var ChkOth=document.getElementById("ChkOth").checked;
+		if(ChkOth== true)
+		{
+			$("#txt_oth_res").attr('disabled',false);
+			$("#txt_oth_res").val('');
+		}
+		else
+		{
+			$("#txt_oth_res").attr('disabled',true);
+			$("#txt_oth_res").val('Not Mentioned');
+		}
+	});
+
+	$("#sel_stu_cate").change(function(){
+		$("#sel_caste_cert").val('');
+		$("#sel_caste_val").val('');
+		$("#sel_creamy").val('');
+		$("#sel_quota").val('');
+		$("#reg_elg_fee").val('');
+	});
+	
+	$("#sel_admi_cat").change(function(){
+		$("#sel_caste_cert").val('');
+		$("#sel_caste_val").val('');
+		$("#sel_creamy").val('');
+		$("#sel_quota").val('');
+		$("#reg_elg_fee").val('');
+	});
+
+	$("#sel_ph").change(function(){
+		var sel_ph=document.stu_app.sel_ph.value;
+		if(sel_ph=='y')
+		{
+			$("#checkbox_19").prop('checked','checked');
+			$('#checkbox_19').attr('disabled',true);
+		}
+		else{
+			$("#checkbox_19").prop('checked',false);
+		}
+	});
+
+	/*$("#sel_caste_cert,#sel_caste_val,#sel_creamy").change(function(){
+		$("#sel_quota").val('');
+		$("#reg_elg_fee").val('');
+		ajax_combo("ajax_admin.php","#stu_app","#quota_div","CoId");
+	});*/
+
+});
+
+function final_save()
+{
+	document.stu_app.action="upload_doc.php";
+	return true;
+}
+
+function ask_validity()
+{
+	var sel_stu_cate=document.stu_app.sel_stu_cate.value;
+	$("#sel_caste_cert").attr('disabled',true);
+	$("#sel_caste_val").attr('disabled',true);
+	$("#sel_creamy").attr('disabled',true);
+	//if(sel_stu_cate!='OPEN' && sel_stu_cate!='SC' && sel_stu_cate!='ST')
+	if(sel_stu_cate!='2' && sel_stu_cate!='3' && sel_stu_cate!='4')
+	{
+		$("#sel_caste_cert").attr('disabled',false);
+		$("#sel_caste_val").attr('disabled',false);
+		$("#sel_creamy").attr('disabled',false);
+	}
+	//if(sel_stu_cate=='SC' || sel_stu_cate=='ST')
+	if(sel_stu_cate=='3' || sel_stu_cate=='4')
+	{
+		$("#sel_caste_cert").attr('disabled',false);
+		$("#sel_caste_val").attr('disabled',false);
+	}
+}
+
+
+function sum1()
+{
+	var txtengValue = document.getElementById('engl_mk').value;
+	var txturduValue = document.getElementById('urdu_mk').value;
+	if(parseInt(txtengValue)>100)
+	{
+	  $("#engl_mk").val("");
+	  alert("Marks Should Be Less Than 100...!");
+	  return false;
+	}
+	if(parseInt(txturduValue)>100)
+	{
+	  $("#urdu_mk").val("");
+	  alert("Marks Should Be Less Than 100...!");
+	  return false;
+	}
+	return true;
+}
+
+function sum(){ /*To calculate total of pcb based on admission Category*/
+  var cate = document.stu_app.sel_admi_cat.value;
+  var ph = document.stu_app.sel_ph.value;
+  var txtphyValue = document.getElementById('phy_mark').value;
+  var txtchemValue = document.getElementById('chem_mark').value;
+  var txtbioValue = document.getElementById('bio_mark').value;
+  if(parseInt(txtphyValue)>100)
+  {
+	  $("#phy_mark").val("");
+	  alert("Marks Should Be Less Than 100...!");
+	  return false;
+  }
+  
+  if(parseInt(txtchemValue)>100)
+  {
+	  $("#chem_mark").val("");
+	  alert("Marks Should Be Less Than 100...!");
+	  return false;
+  }
+  
+  if(parseInt(txtbioValue)>100)
+  {
+	  $("#bio_mark").val("");
+	  alert("Marks Should Be Less Than 100...!");
+	  return false;
+  }
+  
+  //var total = parseInt(txtphyValue) + parseInt(txtchemValue) + parseInt(txtbioValue);
+  if(!isNaN(total)){
+	 document.getElementById('mark_pcb').value = total;
+	 if(total > 300){
+		 alert("Total Marks Should Not Be Greater Than 300");
+		 $("#mark_pcb").val("");
+		 $("#phy_mark").val("");
+		 $("#chem_mark").val("");
+		 $("#bio_mark").val("");
+		 return false;
+	 }
+	 else if((cate=='OPEN') && (total < 150)){
+		 alert("Total Marks Should Not Be Less Than 150");
+		 $("#mark_pcb").val("");
+		 $("#phy_mark").val("");
+		 $("#chem_mark").val("");
+		 $("#bio_mark").val("");
+		 return false;
+	 }
+	 else if((cate=='OPEN') && (ph=='y') && (total < 135)){
+		 alert("Total Marks Should Not Be Less Than 135");
+		 $("#mark_pcb").val("");
+		 $("#phy_mark").val("");
+		 $("#chem_mark").val("");
+		 $("#bio_mark").val("");
+		 return false;
+	 }
+	 else if((cate!='OPEN') && (total < 120)){
+		 alert("Total Marks Should Not Be Less Than 120");
+		 $("#mark_pcb").val("");
+		 $("#phy_mark").val("");
+		 $("#chem_mark").val("");
+		 $("#bio_mark").val("");
+		 return false;
+	 }
+  }
+}
+function btn_change()
+{
+	$("#approv_prof").val("Approve Profile");
+	$("#eligibility").show();
+	var html_elements = document.stu_app.elements["UpDocId[]"];
+	var len = html_elements.length;
+	for (var i=0; i<len; i++)
+	{
+		var db=html_elements[i].value;
+		var avg=document.getElementsByName("txt_rmk_"+db)[0].value;
+		if(avg!=''){
+			$("#approv_prof").val("Update Remark");
+			$("#eligibility").hide();
+		}
+	}
+}
+
+function clr_rmk(doc_id)
+{
+	$("#txt_rmk_"+doc_id).val("");
+	$("#approv_prof").val("Approve Profile");
+	$("#eligibility").show();
+	var html_elements = document.stu_app.elements["UpDocId[]"];
+	var len = html_elements.length;
+	for (var i=0; i<len; i++)
+	{
+		var db=html_elements[i].value;
+		var avg=document.getElementsByName("txt_rmk_"+db)[0].value;
+		if(avg!=''){
+			$("#approv_prof").val("Update Remark");
+			$("#eligibility").hide();
+		}
+	}
+	var CfApprovStat=document.stu_app.CfApprovStat.value;
+	if(CfApprovStat=='CR')
+	{
+		$("#approv_prof").val("Student Haven't Updated Information Yet...!");
+		$("#approv_prof").attr('disabled',true);
+	}
+}
+
+function app_save(){
+	
+	document.stu_app.action="stud_reg_form_save.php";
+	return true;
+}
+
+function doc_save(){
+	document.stu_app.action="upload_doc.php";
+	return true;
+}
+
+function isNumber(evt){
+	var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+	if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57)){
+		alert("Please Enter Numbers Only...!");
+		return false;
+	}
+	return true;
+}
+
+function application_save()
+{ 
+	/*var html_elements=['stu_lname', 'stu_fname', 'stu_mname', 'stu_mothname', 'txt_lname_mar', 'txt_fname_mar', 'txt_mname_mar', 'txt_mothname_mar', 'CoId', 'sel_gender', 'txt_dob', 'admi_date', 'txt_email', 'txt_mob_no', 'txt_adhar', 'sel_voting', 'txt_voter', 'Addr1', 'sel_ph', 'sel_org_donate', 'sel_domi', 'sel_nationality', 'sel_stu_cate', 'sel_admi_cat', 'sel_quota', 'txt_board', 'cet_type', 'cet_mark', 'cet_per', 'engl_mk', 'phy_mark', 'chem_mark', 'bio_mark'];
+
+	var html_captions =['Enter Last Name','Enter First Name','Enter Middle Name','Enter Mother Name','Enter Devnagri Last Name','Enter Devnagiri First Name','Enter Devnagri Last Name','Enter Devnagri Mother Name','Select Course','Select Gender','Select Date Of Birth','Select Date Of Admission','Enter Email Id','Enter Mobile No.','Enter Addhaar No.','Select Voting Card Availability','Enter Voter Id','Enter Address For Correspondence','Select Physically Handicapped Status','Select Organ Donation Status','Select Domicile','Select Nationality','Select Category Of Student','Select Admission Category','Select Type Of Quota','Enter Name of HSC / CBSC / ICSE Board','Select CET Type','Enter CET Marks','Enter CET Percentile','Enter Marks in English','Enter Marks in Physics','Enter Marks in Chemistry/Math/Comp. Sci.(BASLP)','Marks in Biology / Maths(BP&O)'];
+
+	for (var i = 0, len = html_elements.length; i < len; i++)
+	{
+		var html=html_elements[i];
+		var spj=html_captions[i];
+		var avg=document.getElementsByName(html)[0].value;
+		if(avg=='')
+		{
+			alert("Please " + spj + "...!");
+			document.getElementById(html).focus();
+			return false;
+		}	
+	}*/
+	document.stu_app.action="stud_reg_form_save.php";
+	return true;
+}
+
+/*function application_upload()
+{
+	alert();
+	 var html_elements=['stu_lname', 'stu_fname', 'stu_mname', 'stu_mothname', 'txt_lname_mar', 'txt_fname_mar', 'txt_mname_mar', 'txt_mothname_mar', 'CoId', 'sel_gender', 'txt_dob', 'admi_date', 'txt_email', 'txt_mob_no', 'txt_adhar', 'sel_voting', 'txt_voter', 'Addr1', 'sel_ph', 'sel_org_donate', 'sel_domi', 'sel_nationality', 'sel_stu_cate', 'sel_admi_cat', 'sel_quota', 'txt_board', 'cet_type', 'cet_mark', 'cet_per', 'engl_mk', 'phy_mark', 'chem_mark', 'bio_mark'];
+
+	var html_captions =['Enter Last Name','Enter First Name','Enter Middle Name','Enter Mother Name','Enter Devnagri Last Name','Enter Devnagiri First Name','Enter Devnagri Last Name','Enter Devnagri Mother Name','Select Course','Select Gender','Select Date Of Birth','Select Date Of Admission','Enter Email Id','Enter Mobile No.','Enter Addhaar No.','Select Voting Card Availability','Enter Voter Id','Enter Address For Correspondence','Select Physically Handicapped Status','Select Organ Donation Status','Select Domicile','Select Nationality','Select Category Of Student','Select Admission Category','Select Type Of Quota','Enter Name of HSC / CBSC / ICSE Board','Select CET Type','Enter CET Marks','Enter CET Percentile','Enter Marks in English','Enter Marks in Physics','Enter Marks in Chemistry/Math/Comp. Sci.(BASLP)','Marks in Biology / Maths(BP&O)'];
+
+	for (var i = 0, len = html_elements.length; i < len; i++)
+	{
+		var html=html_elements[i];
+		var spj=html_captions[i];
+		var avg=document.getElementsByName(html)[0].value;
+		if(avg=='')
+		{
+			alert("Please " + spj + "...!");
+			document.getElementById(html).focus();
+			return false;
+		}	
+	} 
+	document.stu_app.action="stud_reg_form_save.php";
+	return true;
+}*/
+
+function country(country_name)
+{
+	$("[name='sel_cntry']").attr('disabled',false);
+	$("[name='sel_cntry']").val('');
+	if(country_name=='IN')
+	{
+		$("[name='sel_cntry']").attr('disabled',true);
+		$("[name='sel_cntry']").val('101');
+	}
+}
+
+function dates()
+{
+	var d = new Date();
+	var cur_yr = d.getFullYear();
+	var cou=document.stu_app.CoId.value;
+	var startDate=document.stu_app.txt_dob.value;
+	if((cou=='272') || (cou=='334')){
+		var cond_date="01-10-"+cur_yr;
+	}
+	else{
+		var cond_date="31-12-"+cur_yr;
+	}
+	var endDate = moment(cond_date, "DD-MM-YYYY"); // Conditional Date...
+	var result=endDate.diff(startDate, 'years'); //Current Age Of Student
+	
+	if(parseInt(result)<17)
+	{
+		$("#txt_dob").val('');
+		alert("Please Select Proper Date Of Birth. You Are Not 17 Years Old On "+ cond_date +"...!");
+		return false;
+	}
+	
+}
+function check_cutoff(coid)
+{
+	setInterval(function(){
+		var cuttoff=document.getElementById("cuttoff").value;
+		var today_dt=document.getElementById("today_dt").value;
+		if(today_dt>cuttoff && cuttoff!="")
+		{
+			alert("Form Filling Cutoff Date Is Closed...!!");
+			window.location = "stu_enrollement.php";
+		}
+	},3000);
+}
+
+function approv_profile()
+{
+	var approv_profile=document.getElementById("approv_prof").value;
+	var is_hod=document.getElementById("is_hod").value;
+	if(approv_profile=='Approve Profile' && is_hod!='')
+	{
+		var radios = document.getElementsByName("is_provi");
+		var formValid = false;
+		var i = 0;
+		while (!formValid && i < radios.length)
+		{
+			if (radios[i].checked) formValid = true;
+			i++;        
+		}
+		if (!formValid) 
+		{
+			alert("Please Select The Eligibility Type Before Saving...!");
+			return false;
+		}
+	}
+	
+	document.stu_app.action="upload_doc.php";
+	return true;
+}
+
+function showRemark(value)
+{
+	if(value=="Y")
+	{
+		document.getElementById("provi_rem_div").style.display="initial";
+		$("#provi_rem").attr('disabled',false);
+	}
+	if(value=="N")
+	{
+		document.getElementById("provi_rem_div").style.display="none";
+	}
+}
+
+function validate_doc_upd(objFileInput,objFileInputId)
+{
+	var file_size=objFileInput.files[0].size;
+	if(parseInt(file_size)>parseInt('50000'))
+	{
+		alert("File Size Must Be Less Than 50Kb...!");
+		document.getElementById(objFileInputId).value="";
+		document.getElementById(objFileInputId).focus();
+		return false;
+	}
+	
+	var validFileExtensions = [".jpg", ".jpeg", ".png", ".pdf"];
+	var filename=document.getElementById(objFileInputId).value;
+	
+	if (filename.length > 0) {
+		var blnValid = false;
+		for (var j = 0; j < validFileExtensions.length; j++) {
+			var sCurExtension = validFileExtensions[j];
+			if (filename.substr(filename.length - sCurExtension.length, sCurExtension.length).toLowerCase() == sCurExtension.toLowerCase()) {
+				blnValid = true;
+				break;
+			}
+		}
+		
+		if (!blnValid) {
+			alert("Invalid File Type...!");
+			document.getElementById(objFileInputId).value="";
+			document.getElementById(objFileInputId).focus();
+			return false;
+		}
+	}
+	
+	return true;
+}
+
+//To Display Profile Image On Change Of Browse...
+function showPreview(objFileInput) {
+    if (objFileInput.files[0]) {
+        var fileReader = new FileReader();
+        fileReader.onload = function (e) {
+            $("#targetLayer").html('<img id="profile_img" name="profile_img" src="'+e.target.result+'" width="150px" height="135px" alt="Profile Image" />');
+			$("#targetLayer").css('opacity','0.7');
+			$(".icon-choose-image").css('opacity','0.5');
+        }
+		fileReader.readAsDataURL(objFileInput.files[0]);
+    }
+}
+
+//To Display Signature Image On Change Of Browse...
+function showPreviewsign(objFileInput) {
+    if (objFileInput.files[0]) {
+        var fileReader = new FileReader();
+        fileReader.onload = function (e) {
+            $("#targetLayer1").html('<img style="margin-bottom:35px;" id="sign_img" name="sign_img" src="'+e.target.result+'" width="190px" height="100px" alt="Signature Image" />');
+			$("#targetLayer1").css('opacity','0.7');
+			$(".icon-choose-image").css('opacity','0.5');
+        }
+		fileReader.readAsDataURL(objFileInput.files[0]);
+    }
+}
+
+//To Validate Profile Photo Type...
+function ChkProfPic(file,imgid){
+	var fileName = file.files[0].name;
+	var filesize = file.files[0].size;
+	if(filesize>50000)
+	{
+		alert("File Size Must Be Less Than 50Kb...!");
+		file.value = "";
+		file.focus();
+		$("#"+imgid).attr("src","");
+		return false;
+	}
+	var fileNameExt = fileName.substr(fileName.lastIndexOf('.') + 1);
+	if(fileNameExt !='jpg' || ileNameExt !='png')
+	{
+		alert("Invalid File Type...!");
+		file.value = "";
+		file.focus();
+		return false;
+	}
+}

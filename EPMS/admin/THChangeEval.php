@@ -1,0 +1,72 @@
+<?
+$ShowHeader='1';
+$ShowFooter='1';
+require_once("../shared/shared_files.php");
+$CgId=$_SESSION['CgId'];
+$CfFcId=$_SESSION['CfFcId'];
+$role_id=$_SESSION['UsrRoleId'];
+$login_id=$_SESSION['login_id']; 
+$role_id=$_SESSION['UsrRoleId'];
+?>
+<html>
+<head>
+<link rel="stylesheet" href="../css/styles.css">
+<script src="../js/choosen.js"></script>
+<style type="text/css">
+    table thead tr {
+        background-color:#d8d6d4;
+    }
+    table thead th {
+        font-size:12px;
+        padding:3px !important;
+        padding-left:05px !important;
+    }
+    table tbody td {
+        font-size:12px;
+        padding:2px !important;
+        padding-left:05px !important;
+    }
+	.body_overlay {background-color: rgba(0, 0, 0, 0.6);z-index: 999;position: fixed;left: 0;top: 0;width: 100%;height: 100%;width: 100%;height: 100%;display: none;}
+	.body_overlay div {position:absolute;left:50%;top:50%;margin-top:-32px;margin-left:-32px;}
+</style>
+<script>
+
+// function ToExcel()
+// {
+//     document.getElementById("ThEvalStudDetails").target = "_blank";
+//     document.ThEvalStudDetails.action = "ThEvalStudDetailsXls.php";
+//     document.ThEvalStudDetails.submit();
+// }
+</script>
+</head>
+<body>
+<form method="post" name="THChangeEval" id="THChangeEval" autocomplete="off" class="form-group">
+    <div class="body_overlay"><div><img src="../images/loading11.gif" width="80px" height="80px"/></div></div>
+    <div class="container-fluid">
+        <div class="panel panel-default">
+            <div class="panel-heading" style="padding-top:3px;padding-bottom:3px;"><strong>Re-Assign Evaluators</strong></div>
+            <div class="panel-body" style="background-color:#eeeeee;">
+                <div class="row">
+                    <div class="form-group col-md-2">
+                    <? SelectEvalType("1","0","","form-control input-sm",$disabled,'','ajax_combo3("THChangeEvalSave.php","#THChangeEval","#StudentList","",".body_overlay","ShowTbl")'); ?>
+                    </div>
+                    
+                    <div class="col-md-1">
+                     <a href="univ_home.php"><input class="btn btn-danger btn-sm" type="button" name="btn_back" value="Back" style="margin-top:22px; width:100%;" /></a>
+					</div>
+					
+                </div>
+            </div>
+        </div>
+        <div id="DivResponse"></div>
+        <div id="StudentList" class="table_responsive abc">
+        </div>
+        
+        <input type="hidden" name="EndOfSeq" id="EndOfSeq" value="" /> 
+    </div>
+</form>
+<script type="text/javascript">
+    $(".chosen").chosen();
+</script>
+</body>
+</html>

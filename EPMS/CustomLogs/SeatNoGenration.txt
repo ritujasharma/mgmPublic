@@ -1,0 +1,4 @@
+
+ {"SEATNO_GENRATION":{"Table":"ExamForms","EfId":"4571","EfRollNo":"20191629","EfRgId":"2019000181","CoSeatNo":"1","EfCgId":"3"}}
+ {"SEATNO_DUPLICATE":{"Table":"ExamForms","EfId":"4571","OLDCounter":"20191941","EfRgId":"2019000181","CoSeatNo":"1","EfCgId":"3"}}
+ {"SEATNO_GENRATION":{"Table":"ExamForms","EfId":"4571","EfRollNo":20191942,"EfRgId":"2019000181","CoSeatNo":"1","EfCgId":"3"}}

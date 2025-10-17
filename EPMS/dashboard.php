@@ -1,0 +1,10 @@
+<?php
+//ini_set("display_errors","1");
+/*require_once("./shared/config.php");
+require_once("./shared/table_config.php");
+require_once("./shared/funclib/func_combobox.php");
+require_once("./shared/funclib/func_fetch.php");
+require_once("./shared/funclib/func_chklogs.php");*/
+//require_once("./shared/header_index.php");
+require_once("./shared/header_menu.php");
+?>

@@ -1,0 +1,50 @@
+.logo {
+	float: left;
+	padding-top: 6px;
+}
+
+.top {
+	font-family: serif;
+    color: #333333;
+    font-weight: bold;
+    font-size: 25px;
+    float: left;
+	padding-top: 5px;
+}
+.top1{
+	padding-top: 3%;
+    font-size: 20px;
+    margin-right: 20%;
+        color: #333333;
+    }
+.img {
+	margin-left: -40%;
+    padding-bottom: 7px;
+}
+@media screen and ( max-width: 768px ){
+	.top {
+    padding-left: 0%;
+	font-size: 17px;
+    float: none;
+	padding-top:10px;
+  }
+  .top1{
+	margin-top: -5%;
+	padding-top: 2%;
+    margin-left: 18%;
+    margin-right: 0%;
+  }
+}
+@media screen and ( max-width: 1024px ){
+	.top {
+	font-size: 17px;
+    padding-top: 24px;
+	}
+}
+@media screen and ( min-width: 1300px ){
+	.top1 {
+	padding-top: 3%;
+    font-size: 20px;
+   margin-right: 25%;
+	}
+}
